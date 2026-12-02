@@ -1,13 +1,664 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adviento Java · 1.º DAM</title><style>body{background:#102b26;color:#fff;font:17px system-ui;margin:0;text-align:center}h1{color:#f4dca2}main{max-width:850px;margin:auto;padding:20px}svg{width:min(100%,480px)}.ball{cursor:pointer}.locked{cursor:not-allowed}dialog{background:#fffaf0;color:#18392e;border:0;border-radius:16px;width:min(760px,85vw);text-align:left;padding:24px;max-height:85vh}dialog::backdrop{background:#000a}pre{white-space:pre-wrap;background:#e8eee8;padding:15px;border-radius:8px}button{padding:10px 16px;border:0;border-radius:8px;cursor:pointer}small{color:#c6d9cd}
-body{background:radial-gradient(ellipse at 50% 20%,#245849,#091d26 75%);min-height:100vh}main{position:relative;z-index:1}h1{text-shadow:0 0 24px #e6c46b88}#tree{filter:drop-shadow(0 12px 20px #0005);overflow:visible}.ball,.locked{transform-box:fill-box;transform-origin:center;transition:transform .25s,filter .25s}.ball:hover,.ball:focus{transform:scale(1.17);filter:drop-shadow(0 0 9px gold)}.locked:hover{filter:brightness(1.3)}.shake{animation:shake .45s}@keyframes shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}#tree>text{animation:star 2s infinite alternate}@keyframes star{to{filter:drop-shadow(0 0 12px gold)}}.light{animation:twinkle 1.8s infinite alternate}@keyframes twinkle{from{opacity:.35}to{opacity:1;filter:drop-shadow(0 0 5px currentColor)}}#snow,#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}.flake{position:absolute;top:-30px;color:white;animation:fall linear infinite}@keyframes fall{to{transform:translate(50px,110vh) rotate(360deg)}}.progress{max-width:350px;margin:12px auto;height:10px;border-radius:20px;background:#ffffff22;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#d9a64a,#ffe8a0);transition:width .6s}dialog[open]{animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}#giftScene{position:fixed;inset:0;background:#081c26dd;z-index:10;display:grid;place-content:center;text-align:center}#giftScene[hidden]{display:none}.gift{position:relative;width:130px;height:110px;margin:40px auto;background:#c83c48;border-radius:6px;box-shadow:0 0 50px #ffd36b55;animation:giftBounce .5s alternate 2}.gift:before,.lid:before{content:'';position:absolute;left:44%;width:14%;height:100%;background:#f4ce76}.lid{position:absolute;top:-15px;left:-8px;width:146px;height:28px;background:#e14c55;border-radius:5px;animation:lid  .65s .55s forwards}.lid:after{content:'🎀';position:absolute;top:-48px;left:43px;font-size:48px}.spark{font-size:30px;color:#ffdf89;animation:star .5s infinite alternate}@keyframes giftBounce{to{transform:translateY(-15px) rotate(5deg)}}@keyframes lid{to{transform:translate(35px,-100px) rotate(25deg);opacity:0}}.conf{position:absolute;top:-20px;width:9px;height:14px;animation:fall 2s linear forwards}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff2cf;color:#173b30;padding:12px 20px;border-radius:12px;z-index:12;max-width:80vw}#done{background:#246347;color:white} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}.flake,.conf{display:none}}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>Adviento Java · 1.º DAM</title>
+    <style>
+        body {
+            background:#102b26;
+            color:#fff;
+            font:17px system-ui;
+            margin:0;
+            text-align:center
+        }
+        h1 {
+            color:#f4dca2
+        }
+        main {
+            max-width:850px;
+            margin:auto;
+            padding:20px
+        }
+        svg {
+            width:min(100%,480px)
+        }
+        .ball {
+            cursor:pointer
+        }
+        .locked {
+            cursor:not-allowed
+        }
+        dialog {
+            background:#fffaf0;
+            color:#18392e;
+            border:0;
+            border-radius:16px;
+            width:min(760px,85vw);
+            text-align:left;
+            padding:24px;
+            max-height:85vh
+        }
+        dialog::backdrop {
+            background:#000a
+        }
+        pre {
+            white-space:pre-wrap;
+            background:#e8eee8;
+            padding:15px;
+            border-radius:8px
+        }
+        button {
+            padding:10px 16px;
+            border:0;
+            border-radius:8px;
+            cursor:pointer
+        }
+        small {
+            color:#c6d9cd
+        }
+        body {
+            background:radial-gradient(ellipse at 50% 20%,#245849,#091d26 75%);
+            min-height:100vh
+        }
+        main {
+            position:relative;
+            z-index:1
+        }
+        h1 {
+            text-shadow:0 0 24px #e6c46b88
+        }
+        #tree {
+            filter:drop-shadow(0 12px 20px #0005);
+            overflow:visible
+        }
+        .ball,.locked {
+            transform-box:fill-box;
+            transform-origin:center;
+            transition:transform .25s,filter .25s
+        }
+        .ball:hover,.ball:focus {
+            transform:scale(1.17);
+            filter:drop-shadow(0 0 9px gold)
+        }
+        .locked:hover {
+            filter:brightness(1.3)
+        }
+        .shake {
+            animation:shake .45s
+        }
+        @keyframes shake {
+            25%,75% {
+                transform:translateX(-4px)
+            }
+            50% {
+                transform:translateX(4px)
+            }
+        }
+        #tree>text {
+            animation:star 2s infinite alternate
+        }
+        @keyframes star {
+            to {
+                filter:drop-shadow(0 0 12px gold)
+            }
+        }
+        .light {
+            animation:twinkle 1.8s infinite alternate
+        }
+        @keyframes twinkle {
+            from {
+                opacity:.35
+            }
+            to {
+                opacity:1;
+                filter:drop-shadow(0 0 5px currentColor)
+            }
+        }
+        #snow,#confetti {
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+            overflow:hidden;
+            z-index:2
+        }
+        .flake {
+            position:absolute;
+            top:-30px;
+            color:white;
+            animation:fall linear infinite
+        }
+        @keyframes fall {
+            to {
+                transform:translate(50px,110vh) rotate(360deg)
+            }
+        }
+        .progress {
+            max-width:350px;
+            margin:12px auto;
+            height:10px;
+            border-radius:20px;
+            background:#ffffff22;
+            overflow:hidden
+        }
+        .progress span {
+            display:block;
+            height:100%;
+            background:linear-gradient(90deg,#d9a64a,#ffe8a0);
+            transition:width .6s
+        }
+        dialog[open] {
+            animation:appear .35s ease-out
+        }
+        @keyframes appear {
+            from {
+                opacity:0;
+                transform:translateY(25px) scale(.96)
+            }
+            to {
+                opacity:1;
+                transform:none
+            }
+        }
+        #giftScene {
+            position:fixed;
+            inset:0;
+            background:#081c26dd;
+            z-index:10;
+            display:grid;
+            place-content:center;
+            text-align:center
+        }
+        #giftScene[hidden] {
+            display:none
+        }
+        .gift {
+            position:relative;
+            width:130px;
+            height:110px;
+            margin:40px auto;
+            background:#c83c48;
+            border-radius:6px;
+            box-shadow:0 0 50px #ffd36b55;
+            animation:giftBounce .5s alternate 2
+        }
+        .gift:before,.lid:before {
+            content:'';
+            position:absolute;
+            left:44%;
+            width:14%;
+            height:100%;
+            background:#f4ce76
+        }
+        .lid {
+            position:absolute;
+            top:-15px;
+            left:-8px;
+            width:146px;
+            height:28px;
+            background:#e14c55;
+            border-radius:5px;
+            animation:lid  .65s .55s forwards
+        }
+        .lid:after {
+            content:'🎀';
+            position:absolute;
+            top:-48px;
+            left:43px;
+            font-size:48px
+        }
+        .spark {
+            font-size:30px;
+            color:#ffdf89;
+            animation:star .5s infinite alternate
+        }
+        @keyframes giftBounce {
+            to {
+                transform:translateY(-15px) rotate(5deg)
+            }
+        }
+        @keyframes lid {
+            to {
+                transform:translate(35px,-100px) rotate(25deg);
+                opacity:0
+            }
+        }
+        .conf {
+            position:absolute;
+            top:-20px;
+            width:9px;
+            height:14px;
+            animation:fall 2s linear forwards
+        }
+        #toast {
+            position:fixed;
+            bottom:20px;
+            left:50%;
+            transform:translateX(-50%);
+            background:#fff2cf;
+            color:#173b30;
+            padding:12px 20px;
+            border-radius:12px;
+            z-index:12;
+            max-width:80vw
+        }
+        #done {
+            background:#246347;
+            color:white
+        } @media(prefers-reduced-motion:reduce) {
+            *,*::before,*::after {
+                animation-duration:.01ms!important;
+                transition:none!important
+            }
+            .flake,.conf {
+                display:none
+            }
+        }
+        #rules,#story {
+            white-space:pre-line;
+            line-height:1.65
+        }
+        pre {
+            line-height:1.5
+        }
+        #rules {
+            white-space:pre-wrap;
+            line-height:1.6
+        }
+        #story {
+            line-height:1.6
+        }
+        #hintText[hidden] {
+            display:none
+        }
+    </style>
+</head>
+<body>
+<div id="snow" aria-hidden="true">
+</div>
+<div id="confetti" aria-hidden="true">
+</div>
+<div id="giftScene" hidden aria-hidden="true">
+    <div class="spark">✦ ✧ ✦</div>
+    <div class="gift">
+        <div class="lid">
+        </div>
+    </div>
+    <h2>¡Un nuevo desafío!</h2>
+</div>
+<div id="toast" role="status" hidden>
+</div>
+<main>
+    <h1>🎄 Advent of Code 2026</h1>
+    <p>1.º DAM · 24 desafíos en Java</p>
+    <p id="status">
+</p>
+<div class="progress" role="progressbar" aria-label="Retos completados" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+    <span id="progressFill">
+</span>
+</div>
+<svg id="tree" viewBox="0 0 360 420">
+<path fill="#286447" d="M180 20 90 140 120 140 48 235 85 235 8 350 352 350 275 235 312 235 240 140 270 140Z"/>
+<rect x="160" y="350" width="40" height="50" fill="#80573b"/>
+<text x="180" y="35" text-anchor="middle" fill="#ffd778" font-size="36">★</text>
+</svg>
+<p>
+<small>Rojo: disponible · Verde oscuro: bloqueado · Dorado: completado</small>
+</p>
+<p id="countdown">
+</p>
+</main>
+<dialog id="modal">
+<button onclick="modal.close()" style="float:right">Cerrar</button>
+<h2 id="heading">
+</h2>
+<p id="story">
+</p>
+<h3>Requisitos</h3>
+<p id="rules">
+</p>
+<h3>Ejemplos de ejecución</h3>
+<h4>Ejemplo 1</h4>
+<pre id="examples">
+</pre>
+<h4>Ejemplo 2</h4>
+<pre id="example2">
+</pre>
+<button id="hintButton" type="button" aria-expanded="false" style="background:#f4dca2;color:#18392e">💡 Mostrar pista</button>
+<p id="hintText" hidden style="background:#fff0c8;padding:14px;border-radius:8px">
+</p>
+<p>Se garantiza el tipo de dato solicitado. Valida los rangos y vuelve a pedir los valores incorrectos. No utilices contenidos no estudiados en clase.</p>
+<button id="done">Marcar como completado</button>
+</dialog>
+    <script>
+        const retos = [
+            [
+                "La expedición de regalos",
+                "En la víspera de Navidad, el responsable de logística ha descubierto que las etiquetas de las cajas se asignan por pueblo. Una caja parcialmente llena no puede aprovecharse para otro destino. Necesita un informe antes de contratar los vehículos.",
+                "Solicita los regalos de cada uno de los tres pueblos (cajas de 12 regalos y furgonetas de 8 cajas) (0–500). No mezcles pueblos en una caja. Calcula cajas completas y parciales por pueblo, cajas totales, furgonetas necesarias y plazas de caja libres.\n\nPara cada pueblo distingue las cajas llenas de la última caja parcial. Si no hay regalos, no se reserva ninguna caja. Los vehículos se comparten entre destinos.\n\nDatos y reglas adicionales:\nHay exactamente tres pueblos. Cada caja admite como máximo 12 regalos y cada furgoneta transporta hasta 8 cajas, completas o parciales. Todos los regalos deben viajar. Una caja parcial contiene entre 1 y 11 regalos. Una plaza libre es un hueco para una caja en una furgoneta contratada, no un hueco para un regalo.\n\nCasos especiales: Si los tres pueblos tienen cero regalos, no se necesita ningún vehículo.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Pueblo 1: -1 → error; 13\nPueblo 2: 24\nPueblo 3: 0\nCajas completas: 1, 2, 0\nCajas parciales: 1, 0, 0\nTotal regalos: 37\nTotal cajas: 4\nFurgonetas: 1\nPlazas libres: 4",
+                "Pueblo 1: 96\nPueblo 2: 1\nPueblo 3: 0\nCajas completas: 8, 0, 0\nCajas parciales: 0, 1, 0\nTotal regalos: 97\nTotal cajas: 9\nFurgonetas: 2\nPlazas libres: 7",
+                "Piensa qué representan el cociente y el resto de dividir los regalos entre 12. Repite el razonamiento con las cajas y las furgonetas."
+            ],
+            [
+                "La caja registradora",
+                "La tienda del Polo Norte quiere automatizar sus facturas porque los descuentos de socios y las promociones están provocando errores en caja. El cliente debe conocer cada concepto antes de pagar.",
+                "Lee cantidad de juguetes (1–20), precio unitario positivo y si es socio (0/1). Descuento por subtotal: desde 100 € 15%, desde 50 € 10%; socio 5% adicional sobre precio rebajado. Envío 5 € si el importe rebajado es inferior a 75 €.\n\nAplica únicamente el mayor descuento general que corresponda. Después aplica el descuento de socio y finalmente decide si se cobra el envío. Presenta importes con dos decimales.\n\nDatos y reglas adicionales:\nTodos los juguetes de la compra tienen el mismo precio unitario, entre 0,01 y 1000 euros. Por debajo de 50 euros no hay descuento general. El envío se decide después de ambos descuentos. Redondea solo al mostrar los importes.\n\nCasos especiales: Comprueba compras de exactamente 50, 75 y 100 euros.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Cantidad: 0 → error; 5\nPrecio: 20\nSocio: 2 → error; 1\nSubtotal: 100,00 €\nDescuento general: 15,00 €\nDescuento socio: 4,25 €\nEnvío: 0,00 €\nTotal: 80,75 €",
+                "Cantidad: 3\nPrecio: 25\nSocio: 0\nSubtotal: 75,00 €\nDescuento general: 7,50 €\nDescuento socio: 0,00 €\nEnvío: 5,00 €\nTotal: 72,50 €",
+                "Calcula los importes por etapas; no sumes directamente los porcentajes de descuento."
+            ],
+            [
+                "Turnos de fabricación",
+                "Tres elfos han recibido un pedido urgente. Cada uno tiene un ritmo inicial diferente, pero mejora su productividad cada jornada. El encargado necesita saber cuándo podrá enviar el pedido completo.",
+                "Lee objetivo positivo y producción inicial de cada elfo (1–20). Cada día cada elfo produce su cantidad inicial más el número de días anteriores. Detén la simulación al final del primer día que alcance el objetivo. Muestra producción individual y exceso.\n\nLos tres trabajan todos los días, incluso el último. No se interrumpe una jornada cuando se alcanza el objetivo. Muestra el total diario y acumulado, además del resumen individual.\n\nDatos y reglas adicionales:\nEl objetivo es un entero de 1 a 10000. La producción inicial se introduce por separado para cada uno de los tres elfos. El día 1 producen exactamente su cantidad inicial; el día 2, una unidad adicional cada uno, y así sucesivamente.\n\nCasos especiales: El objetivo puede alcanzarse el primer día.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Objetivo: 0 → error; 20\nProducciones iniciales: 2, 3, 4\nDía 1: 9; acumulado 9\nDía 2: 12; acumulado 21\nTotales individuales: 5, 7, 9\nDías: 2; exceso: 1",
+                "Objetivo: 6\nProducciones iniciales: 1, 2, 3\nDía 1: 6; acumulado 6\nTotales individuales: 1, 2, 3\nDías: 1; exceso: 0",
+                "Distingue la producción de una jornada de la producción acumulada."
+            ],
+            [
+                "La clave de seguridad",
+                "El almacén de regalos especiales dispone de un teclado numérico. Tras varios accesos indebidos, el responsable de seguridad quiere limitar los intentos sin penalizar errores de formato numérico.",
+                "Lee claves hasta acertar o agotar cinco intentos válidos. Una clave es correcta si sus cifras suman 18, es par y no contiene cifras repetidas. Los valores fuera de 1000–9999 no consumen intento.\n\nInforma de si cada clave cumple las condiciones y de los intentos restantes. Una clave fuera del rango se vuelve a pedir sin descontar intentos. Finaliza inmediatamente al acertar o al consumir cinco intentos válidos.\n\nDatos y reglas adicionales:\nCada entrada es un entero. Una clave dentro del rango consume un intento aunque incumpla varias condiciones. Si se agotan los cinco intentos, muestra acceso denegado. No se exige una clave secreta concreta.\n\nCasos especiales: Una clave con cifras repetidas nunca es válida, aunque sea par y sume 18.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Clave: 99 → fuera de rango\nClave: 9990 → incorrecta; quedan 4 intentos\nClave: 3456 → correcta\nAcceso concedido en 2 intentos.",
+                "Clave: 1234 → incorrecta; quedan 4\nClave: 1112 → incorrecta; quedan 3\nClave: 1235 → incorrecta; quedan 2\nClave: 9876 → incorrecta; queda 1\nClave: 1000 → incorrecta; quedan 0\nAcceso denegado.",
+                "Comprueba por separado la suma, la paridad y si alguna cifra coincide con otra."
+            ],
+            [
+                "El abeto luminoso",
+                "El equipo de decoración quiere imprimir abetos de distintos tamaños en la consola para felicitar a los trabajadores. Todos deben mantener la simetría y alternar sus adornos.",
+                "Lee altura impar entre 3 y 15. Dibuja filas centradas de 1,3,5... caracteres; alterna filas de * y + empezando por *. Añade dos filas de tronco centrado.\n\nLa altura indicada corresponde solo a la copa. Cada fila aumenta dos caracteres respecto a la anterior. Centra el tronco respecto a la base y no añadas filas vacías dentro del dibujo.\n\nDatos y reglas adicionales:\nLa altura es el número de filas de la copa, no la altura total. La base mide 2 × altura − 1 caracteres. Cada fila usa un único símbolo y los espacios iniciales necesarios para centrarla. El tronco tiene un carácter | por fila.\n\nCasos especiales: Prueba las alturas mínima y máxima.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Altura: 4 → error; 3\n  *\n +++\n*****\n  |\n  |",
+                "Altura: 5\n    *\n   +++\n  *****\n +++++++\n*********\n    |\n    |",
+                "Relaciona el número de fila con los espacios iniciales y la cantidad de adornos."
+            ],
+            [
+                "La carrera de renos",
+                "Antes de iniciar el reparto, Papá Noel organiza una carrera para comprobar el estado de sus renos. El juez necesita un marcador que no favorezca al reno que se procesa primero.",
+                "Lee longitud 20–200. Cada turno los tres avanzan aleatoriamente 1–10 metros. Muestra posiciones por turno, ganadores que crucen la meta en el mismo turno y número de turnos.\n\nCada turno deben avanzar los tres antes de comprobar si termina la carrera. Todos los que alcancen o superen la meta en ese turno son ganadores.\n\nDatos y reglas adicionales:\nParticipan exactamente tres renos numerados del 1 al 3, todos en posición cero. Los avances son enteros independientes y se generan de nuevo cada turno. No recortes las posiciones al llegar a la meta.\n\nCasos especiales: Los resultados aleatorios pueden variar.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Longitud: 10 → error; 20\nTurno 1: 8, 6, 9\nTurno 2: 15, 13, 16\nTurno 3: 21, 19, 23\nGanadores: 1 y 3; turnos: 3",
+                "Longitud: 20\nTurno 1: 10, 4, 5\nTurno 2: 20, 12, 14\nGanador: 1; turnos: 2",
+                "Actualiza todas las posiciones antes de decidir si hay ganadores."
+            ],
+            [
+                "Mensajes cifrados",
+                "Los elfos intercambian mensajes sobre los regalos sorpresa. Para dificultar su lectura han acordado un sistema sencillo que oculta las vocales y cambia el sentido de lectura.",
+                "Lee un mensaje no vacío. Invierte el orden y sustituye vocales (mayúsculas y minúsculas) por *. Cuenta sustituciones. Conserva espacios y demás caracteres.\n\nConsidera vocales a, e, i, o, u en ambos casos; conserva las vocales acentuadas y los demás caracteres. No elimines espacios. Muestra el mensaje transformado y el número de sustituciones.\n\nDatos y reglas adicionales:\nSe introduce una línea completa. Solo se rechaza una cadena de longitud cero; los espacios cuentan como caracteres. Cada vocal sustituida cuenta una vez.\n\nCasos especiales: Un mensaje sin vocales también debe invertirse.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Mensaje vacío → error\nMensaje: Hola 2\nCifrado: 2 *l*H\nSustituciones: 2",
+                "Mensaje: XYZ 123\nCifrado: 321 ZYX\nSustituciones: 0",
+                "Recorre los caracteres desde el final y decide qué carácter añadir al resultado."
+            ],
+            [
+                "Control de acceso",
+                "El nuevo portal de trabajadores exige contraseñas seguras. Los elfos se quejan de que el sistema antiguo solo informa de un error cada vez.",
+                "Lee contraseñas hasta que una sea válida. Exige 8–16 caracteres, dos dígitos como mínimo, una mayúscula, una minúscula y ningún espacio. Muestra todos los requisitos incumplidos.\n\nComprueba todas las condiciones en cada intento y muestra todos los incumplimientos antes de pedir otra contraseña. Considera dígitos del 0 al 9.\n\nDatos y reglas adicionales:\nPara las letras mayúsculas y minúsculas considera A-Z y a-z. Los símbolos especiales están permitidos; el espacio ordinario no. No hay límite de intentos.\n\nCasos especiales: Una contraseña de longitud correcta puede incumplir varios requisitos.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Contraseña: abc\nErrores: longitud, faltan dígitos, falta mayúscula\nContraseña: Noel2026\nContraseña válida.",
+                "Contraseña: AB12 CD3\nErrores: falta minúscula, contiene espacio\nContraseña: Elf12abc\nContraseña válida.",
+                "Usa indicadores o contadores independientes para cada requisito."
+            ],
+            [
+                "El reparto urgente",
+                "El trineo de emergencia no puede volver al almacén durante el recorrido. Cada familia ha solicitado una cantidad concreta de regalos y no acepta entregas incompletas.",
+                "Lee stock 1–100 y número de casas 1–30. Solicita demanda 1–5 por casa. Si no cabe una entrega completa, sáltala y continúa. Muestra entregas, casas sin atender y sobrante.\n\nProcesa todas las casas en orden, incluso si se agota el stock. Registra las casas atendidas y rechazadas y el stock tras cada decisión.\n\nDatos y reglas adicionales:\nCada casa tiene un identificador consecutivo desde 1. Una entrega rechazada no consume regalos. El stock nunca puede ser negativo. Al terminar indica también cuántas casas hay en cada grupo.\n\nCasos especiales: Una casa rechazada no impide atender las siguientes.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Stock: 6\nCasas: 3\nDemanda casa 1: 0 → error; 4 → entregada; quedan 2\nCasa 2: 5 → rechazada\nCasa 3: 2 → entregada\nAtendidas: 1, 3 (2 casas); rechazadas: 2 (1 casa); sobrante: 0",
+                "Stock: 2\nCasas: 2\nCasa 1: 3 → rechazada; quedan 2\nCasa 2: 1 → entregada; queda 1\nAtendidas: 2 (1 casa); rechazadas: 1 (1 casa); sobrante: 1",
+                "Antes de restar una demanda, comprueba si puedes atenderla completa."
+            ],
+            [
+                "La lista de nombres",
+                "El departamento de cartas necesita revisar su registro de nombres antes de imprimir etiquetas. Algunos nombres coinciden y otros tienen la misma longitud.",
+                "Lee N entre 1 y 30 y nombres no vacíos. Busca nombre más largo (todos si empatan), cuenta coincidencias exactas de un nombre y nombres que comienzan por una letra sin distinguir mayúsculas.\n\nConserva el orden de registro. Para la búsqueda exacta distingue mayúsculas y minúsculas; para la inicial no. Solicita una única letra para la consulta.\n\nDatos y reglas adicionales:\nLos nombres pueden repetirse y se leen como líneas completas no vacías. La longitud incluye espacios. La inicial debe ser una sola letra A-Z o a-z. Muestra los nombres empatados en orden de entrada, incluso si se repiten.\n\nCasos especiales: Si todos tienen la misma longitud, muestra todos.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "N: 0 → error; 3\nNombres: Ana, Alba, Luis\nBuscar: Ana\nInicial: a\nMás largos: Alba, Luis\nCoincidencias: 1; inicial: 2",
+                "N: 3\nNombres: Ana, ana, Ana\nBuscar: Ana\nInicial: A\nMás largos: Ana, ana, Ana\nCoincidencias: 2; inicial: 3",
+                "Primero determina la longitud máxima y después localiza todos los nombres que la tienen."
+            ],
+            [
+                "Amigo invisible",
+                "Los trabajadores celebran un amigo invisible y necesitan un sorteo justo que no deje a nadie sin regalo.",
+                "Lee 2–20 nombres distintos. Genera asignaciones aleatorias sin que nadie se regale a sí mismo y sin repetir destinatarios. Muestra todas las parejas.\n\nLos nombres deben ser no vacíos y distintos sin distinguir mayúsculas. Cada participante aparece exactamente una vez como remitente y destinatario.\n\nDatos y reglas adicionales:\nLos nombres deben ser no vacíos y distintos sin distinguir mayúsculas. Cada participante entrega y recibe exactamente un regalo. Se permiten parejas recíprocas. El sorteo debe terminar también con dos personas.\n\nCasos especiales: Con dos participantes solo existe una asignación válida.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Participantes: 1 → error; 3\nAna, Ana → repetido; Luis, Eva\nSorteo posible: Ana → Eva; Luis → Ana; Eva → Luis",
+                "Participantes: 2\nNombres: Ana, Luis\nAna → Luis\nLuis → Ana",
+                "Una lista mezclada puede servir para formar un círculo de entregas."
+            ],
+            [
+                "Cinta transportadora",
+                "Una cinta circular transporta paquetes entre puestos. El operario puede desplazarla varias posiciones en cualquiera de los dos sentidos sin retirar paquetes.",
+                "Lee 2–20 identificadores y órdenes de movimiento: positivo derecha, negativo izquierda, cero finaliza. Aplica cada rotación y muestra el estado. Limita órdenes a -100..100.\n\nSolicita identificadores positivos distintos. Muestra la cinta después de cada orden válida; cero termina sin modificarla.\n\nDatos y reglas adicionales:\nLos identificadores son enteros positivos distintos. La cinta es circular: lo que sale por un extremo entra por el contrario. Cada orden se aplica al estado resultante de la anterior.\n\nCasos especiales: Un desplazamiento igual al tamaño deja la cinta igual.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Cantidad: 4\nCinta: 1,2,3,4\nOrden: 101 → error; 2\nEstado: 3,4,1,2\nOrden: -1\nEstado: 4,1,2,3\nOrden: 0 → fin",
+                "Cantidad: 3\nCinta: 8,9,10\nOrden: -4\nEstado: 9,10,8\nOrden: 3\nEstado: 9,10,8\nOrden: 0 → fin",
+                "Una rotación de tantas posiciones como elementos deja la cinta igual."
+            ],
+            [
+                "El regalo perdido",
+                "Durante el inventario se descubre que falta exactamente un regalo de un lote numerado consecutivamente. Los restantes han llegado desordenados.",
+                "Lee N entre 2 y 100 y N-1 identificadores distintos entre 1 y N. Rechaza duplicados y fuera de rango. Encuentra el ausente sin ordenar obligatoriamente.\n\nNo avances el registro si el identificador es inválido o repetido. Una vez registrados todos los presentes, identifica el único ausente.\n\nDatos y reglas adicionales:\nHay exactamente un identificador ausente. Cada entrada inválida se repite sin ocupar una posición. Los identificadores válidos no tienen por qué llegar ordenados.\n\nCasos especiales: El ausente puede ser el primero o el último.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "N: 5\nCódigos: 4, 4 → repetido; 1, 6 → error; 2, 5\nFalta: 3",
+                "N: 2\nCódigo: 2\nFalta: 1",
+                "Compara los identificadores esperados con los recibidos."
+            ],
+            [
+                "Carga inteligente",
+                "El responsable de carga debe aprovechar el espacio disponible sin alterar el orden de llegada de los paquetes. Los que no caben esperan al siguiente viaje.",
+                "Lee capacidad 1–100 y N pesos positivos. Carga en orden, saltando los que no caben. Muestra índices cargados y rechazados, peso y espacio restante.\n\nSolicita entre 1 y 50 regalos y pesos enteros positivos. Identifica cada regalo por su posición desde 1. No descargues regalos ya aceptados.\n\nDatos y reglas adicionales:\nIntroduce N entre 1 y 50 y pesos enteros de 1 a 100 kg. Los regalos se identifican por su orden de entrada. No se permite reorganizar la carga ni retirar regalos ya cargados.\n\nCasos especiales: Puede ocurrir que ningún regalo quepa.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Capacidad: 10\nCantidad: 4\nPesos: 6, 0 → error; 5, 4, 2\nCargados: 1,3; rechazados: 2,4\nPeso: 10; libre: 0",
+                "Capacidad: 5\nCantidad: 3\nPesos: 6,7,8\nCargados: ninguno; rechazados: 1,2,3\nPeso: 0; libre: 5",
+                "Mantén el peso acumulado de los regalos aceptados, no el de todos los regalos."
+            ],
+            [
+                "Marcador de renos",
+                "Tres jueces puntúan la actuación de cada reno. Para reducir el efecto de una valoración baja, el reglamento elimina una única nota mínima.",
+                "Lee 2–10 renos y tres puntuaciones enteras 0–10 por reno. Descarta la menor de cada uno y suma las otras dos. Muestra todos los ganadores y su puntuación.\n\nMuestra las tres notas, la nota descartada y el resultado de cada reno. Si hay empate en la menor nota, elimina solo una.\n\nDatos y reglas adicionales:\nLos renos se identifican por su orden de registro. Cada uno recibe exactamente tres notas válidas. Si la menor nota aparece varias veces, descarta solo una.\n\nCasos especiales: Tres notas iguales cuentan como dos notas tras el descarte.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Renos: 3\nNotas: 8,9,10 / 10,9,0 / 7,11 → error; 8,9\nTotales: 19,19,17\nGanadores: 1 y 2",
+                "Renos: 2\nNotas: 5,5,5 / 4,4,9\nTotales: 10,13\nGanador: 2; puntuación: 13",
+                "La suma de las tres notas menos la menor equivale a conservar las dos mejores."
+            ],
+            [
+                "Clasificación del almacén",
+                "El almacén dispone de dos zonas de clasificación según el peso entero de los paquetes. Los operarios necesitan reorganizar el listado sin alterar el orden de llegada dentro de cada zona.",
+                "Lee N entre 1 y 50 y pesos positivos. Coloca pares antes de impares conservando el orden relativo. Muestra ambos grupos y sus pesos totales.\n\nMuestra el listado original, el reorganizado, la cantidad y el peso acumulado de cada grupo.\n\nDatos y reglas adicionales:\nLos pesos son enteros de 1 a 1000 gramos. No elimines duplicados ni ordenes numéricamente los grupos. Si un grupo está vacío, su cantidad y peso total son cero.\n\nCasos especiales: Uno de los grupos puede estar vacío.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "N: 5\nPesos: 3,2,0 → error; 5,4,2\nOrden: 2,4,2,3,5\nPares: 3; peso 8\nImpares: 2; peso 8",
+                "N: 3\nPesos: 7,3,7\nOrden: 7,3,7\nPares: 0; peso 0\nImpares: 3; peso 17",
+                "Puedes recorrer los datos más de una vez para conservar el orden de cada grupo."
+            ],
+            [
+                "Registro duplicado",
+                "Un lector de etiquetas ha registrado varias veces algunos paquetes. El encargado necesita limpiar el inventario sin perder información sobre cuántas lecturas hubo.",
+                "Lee N entre 1 y 50 y códigos positivos. Construye un array de tamaño exacto sin repetidos, conservando el orden. Muestra frecuencia de cada código y número de registros eliminados.\n\nLos códigos deben ser positivos. El resultado debe tener exactamente tantas posiciones como códigos distintos, sin huecos.\n\nDatos y reglas adicionales:\nLos códigos son enteros de 1 a 9999. El resultado contiene exactamente una aparición de cada código. La frecuencia se refiere al registro original, no al limpio.\n\nCasos especiales: Comprueba un registro sin duplicados y otro con todos iguales.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "N: 6\nCódigos: 4,2,4,4,2,7\nRegistro limpio: 4,2,7\nFrecuencias: 4→3; 2→2; 7→1\nEliminados: 3",
+                "N: 3\nCódigos: 9,9,9\nRegistro limpio: 9\nFrecuencia: 9→3\nEliminados: 2",
+                "Antes de añadir un código al resultado, comprueba si ya apareció."
+            ],
+            [
+                "Luces rebeldes",
+                "La iluminación de la plaza funciona con un controlador que cambia el estado de determinadas bombillas en cada ronda. El electricista quiere predecir el resultado sin encender la instalación.",
+                "Lee N entre 1 y 100. Todas empiezan apagadas. En ronda k invierte las posiciones múltiplos de k (desde 1). Ejecuta N rondas y muestra las luces encendidas.\n\nNumeración desde 1. En cada ronda cambia únicamente las bombillas cuya posición sea múltiplo del número de ronda. Muestra el estado tras cada ronda.\n\nDatos y reglas adicionales:\nRepresenta apagado con 0 y encendido con 1 al mostrar cada ronda. Invertir significa cambiar encendido por apagado o viceversa. Muestra el estado tras cada ronda y las posiciones finales numeradas desde 1.\n\nCasos especiales: Con una sola bombilla se realiza una única ronda.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "N: 0 → error; 4\nRonda 1: 1111\nRonda 2: 1010\nRonda 3: 1000\nRonda 4: 1001\nEncendidas: 1,4; total 2",
+                "N: 3\nRonda 1: 111\nRonda 2: 101\nRonda 3: 100\nEncendidas: 1; total 1",
+                "Recuerda que las posiciones del enunciado empiezan en 1, aunque los índices de Java empiezan en 0."
+            ],
+            [
+                "Mapa de regalos",
+                "El almacén dispone de estanterías organizadas en filas y columnas. Para una inspección se necesita simular la ubicación de los regalos y localizar las zonas sin mercancía.",
+                "Lee dimensiones 2–10 y cantidad de regalos 1–filas*columnas. Colócalos aleatoriamente sin repetir. Muestra matriz, todas las filas con máximo de regalos y columnas vacías.\n\nCada celda admite un solo regalo. Usa 1 para ocupado y 0 para vacío. Numera filas y columnas desde 1 al mostrar resultados.\n\nDatos y reglas adicionales:\nSolicita primero filas y columnas, ambas enteras entre 2 y 10. Después solicita la cantidad de regalos. Todas las filas empatadas en el máximo deben aparecer en orden ascendente.\n\nCasos especiales: Si no hay columnas vacías, indícalo expresamente.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Filas: 2; columnas: 3\nRegalos: 7 → error; 2\nMapa posible:\n1 0 1\n0 0 0\nFila con máximo: 1\nColumna vacía: 2",
+                "Filas: 2; columnas: 2\nRegalos: 4\nMapa:\n1 1\n1 1\nFilas con máximo: 1,2 (2 regalos)\nColumnas vacías: ninguna",
+                "Comprueba que una celda esté libre antes de colocar un regalo. Después cuenta por filas y por columnas."
+            ],
+            [
+                "Laberinto",
+                "Un elfo se ha quedado encerrado en el almacén. El usuario debe guiarlo hasta la salida mediante órdenes de movimiento, evitando estanterías y paredes.",
+                "Usa mapa fijo 3x4: 0001/1100/0000 (1 pared). Inicio (0,0), meta (2,3). Lee W,A,S,D, rechaza movimientos inválidos sin contarlos. Muestra mapa y movimientos válidos.\n\nMuestra el mapa inicial y después de cada movimiento válido. W arriba, S abajo, A izquierda, D derecha; acepta minúsculas. Las órdenes desconocidas tampoco cuentan.\n\nDatos y reglas adicionales:\nLas coordenadas se expresan como (fila, columna), empezando en cero. E representa al elfo y M la meta; las casillas transitables son 0. No hay límite de órdenes. Una orden inválida deja el mapa intacto.\n\nCasos especiales: No se puede atravesar una pared ni salir de la cuadrícula.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Mapa inicial: E001 / 1100 / 000M\nA → fuera; S → pared; X → orden inválida\nD,D,S,S,D\nMeta alcanzada en 5 movimientos.",
+                "D → 0E01 / 1100 / 000M\nD → 00E1 / 1100 / 000M\nD → pared\nS → 0001 / 11E0 / 000M\nD → 0001 / 110E / 000M\nS → 0001 / 1100 / 000E\nMeta alcanzada en 5 movimientos.",
+                "Calcula primero las coordenadas candidatas y comprueba sus límites antes de acceder al mapa."
+            ],
+            [
+                "Batalla de nieve",
+                "Dos equipos de elfos celebran un torneo de bolas de nieve. Cada jugador tiene recursos limitados y queda eliminado cuando pierde toda su vida.",
+                "Crea clase Elfo con nombre, vida inicial 30 y 3 bolas. Dos equipos de tres. Alterna equipos; cada turno un elfo vivo con bolas ataca a un rival vivo al azar, daño 5–20. Si un equipo no puede atacar, pasa turno. Termina al eliminar un equipo o agotar ataques de ambos.\n\nSelecciona al azar tanto al atacante elegible como al rival vivo. Resta una bola por ataque y limita la vida mínima a cero. Muestra cada ataque y el estado de ambos equipos. Si se agotan los ataques, gana la mayor vida total.\n\nDatos y reglas adicionales:\nUsa nombres fijos Ana, Eva, Leo para el equipo A y Luis, Mia, Noa para B; no se solicitan datos al usuario. Empieza A. Si un equipo pierde todos sus miembros, el otro gana inmediatamente. Si ambos carecen de atacantes, compara la vida total restante; igualdad significa empate.\n\nCasos especiales: Un elfo eliminado no puede atacar ni ser objetivo.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Ejemplo de turno: Ana ataca a Luis; daño 12; vida anterior 8; vida final 0; bolas de Ana: 2.\nFinal posible: ambos equipos sin ataques disponibles, vidas 25 y 25 → empate.",
+                "Ejemplo de turno: Eva (3 bolas) ataca a Mia (30 de vida), daño 15.\nEva: 2 bolas; Mia: 15 de vida.\nEjemplo de final: A conserva 18 puntos de vida y B conserva 0 → gana A.",
+                "Antes de elegir al azar, identifica quiénes pueden atacar y quiénes pueden recibir ataques."
+            ],
+            [
+                "Fábrica de juguetes",
+                "La fábrica necesita sustituir su registro en papel por una aplicación de consola que permita controlar pedidos pendientes y trabajos terminados.",
+                "Crea clase Juguete con código, nombre, minutos y estado. Array de 10 juguetes. Menú: registrar, fabricar por código, listar pendientes, sumar minutos fabricados, salir. Rechaza códigos repetidos, tiempos no positivos, códigos inexistentes y fabricación repetida.\n\nMenú: 1 registrar, 2 fabricar, 3 pendientes, 4 total minutos, 0 salir. Código positivo, nombre no vacío, minutos enteros positivos. Repite el menú tras cada operación y rechaza opciones inválidas o registros con almacén lleno.\n\nDatos y reglas adicionales:\nCada juguete comienza pendiente. Fabricar cambia su estado a fabricado y no lo elimina. Los minutos se suman solo para juguetes fabricados. Si un registro tiene un código repetido o el almacén está lleno, cancela esa operación y vuelve al menú. Los campos fuera de rango se vuelven a pedir.\n\nCasos especiales: Fabricar un código inexistente no modifica el inventario.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Opción 9 → error\n1: código 7, Tren, 12 → registrado\n1: código 7 → duplicado\n2: código 7 → fabricado\n2: código 7 → ya fabricado\n3: sin pendientes\n4: 12 minutos\n0: fin",
+                "1: código 1, Oso, 8 → registrado\n1: código 2, Tren, 5 → registrado\n2: código 2 → fabricado\n3: 1, Oso, 8 minutos\n4: 5 minutos\n0: fin",
+                "Busca el código en los juguetes registrados antes de cambiar su estado."
+            ],
+            [
+                "Ruta del trineo",
+                "El navegador del trineo ha fallado. Papá Noel necesita una ruta sencilla que elija en cada parada la vivienda pendiente más próxima, sin visitar ninguna dos veces.",
+                "Crea clase Casa con identificador y coordenadas. Lee 2–10 casas, coordenadas -20..20, distintas y no (0,0). Usa distancia euclídea. Empate: menor código (asignado por orden). Regresa al origen y muestra ruta y distancia total.\n\nNumera las casas según su registro. Calcula la distancia en línea recta y acumula todos los trayectos, incluido el regreso. Muestra la distancia final con dos decimales.\n\nDatos y reglas adicionales:\nLas coordenadas son enteras. La distancia entre dos puntos es la raíz cuadrada de la suma de los cuadrados de sus diferencias en X e Y. Si una coordenada está fuera de rango o la pareja está repetida, vuelve a solicitar la pareja completa. No redondees distancias antes de comparar.\n\nCasos especiales: Si dos casas están a igual distancia, elige la de menor identificador.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Casas: 2\nCasa 1: (0,0) → error; (3,0)\nCasa 2: (0,4)\nRuta: origen → 1 → 2 → origen\nTramos: 3, 5, 4\nTotal: 12,00",
+                "Casas: 2\nCasa 1: (1,0)\nCasa 2: (-1,0)\nRuta: origen → 1 → 2 → origen\nTramos: 1, 2, 1\nTotal: 4,00",
+                "En cada parada busca el mínimo únicamente entre las casas aún no visitadas."
+            ],
+            [
+                "Salvemos la Navidad",
+                "A pocas horas de Navidad, el sistema central de reparto se ha averiado. El nuevo programa debe gestionar el registro, la asignación y el transporte sin perder el estado de los regalos.",
+                "Crea clases Niño y Regalo. Arrays de capacidad 10. Menú para registrar niños (conducta 0–10) y regalos (peso positivo), asignar un regalo libre a un niño sin regalo con conducta >=5, repartir regalos asignados por tandas de capacidad 20 kg y mostrar estadísticas. Rechaza códigos repetidos, regalos de más de 20 kg y operaciones incompatibles. En cada tanda recorre en orden de registro y salta los que no caben.\n\nMenú: 1 registrar niño, 2 registrar regalo, 3 asignar por códigos, 4 repartir, 5 estadísticas, 0 salir. Usa códigos positivos únicos dentro de cada registro, nombres no vacíos y pesos enteros de 1 a 20. Un regalo entregado no vuelve a estar disponible. Reparte solo asignaciones pendientes hasta agotarlas; cada tanda empieza vacía. Muestra niños registrados, entregados y sin entrega, regalos libres y tandas realizadas.\n\nDatos y reglas adicionales:\nCada niño puede tener como máximo un regalo durante toda la ejecución. Los regalos pasan de libre a asignado y después a entregado. Los niños con conducta inferior a 5 no pueden recibir regalos. El reparto recorre los regalos por orden de registro en cada tanda; cada tanda admite 20 kg y entrega todos los regalos cargados. Las tandas realizadas se acumulan durante toda la ejecución. Las operaciones incompatibles se cancelan sin modificar datos y vuelven al menú.\n\nCasos especiales: Controla registros llenos, códigos inexistentes y asignaciones repetidas.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.",
+                "Niños: Ana(8), Luis(4), Eva(9)\nRegalos: 12 y 10 kg\nAsignar a Luis → error\nAsignar a Ana y Eva → correcto\nRepartir: tanda 1: 12 kg; tanda 2: 10 kg\nEntregados: 2; niños sin entrega: 1\nRepartir de nuevo: sin pendientes",
+                "Registrar Ana (5), código 1; Eva (9), código 2\nRegistrar regalo 1 (20 kg), regalo 2 (1 kg)\nAsignar regalo 1 a Ana → correcto\nAsignar regalo 2 a Ana → error\nAsignar regalo 2 a Eva → correcto\nRepartir: tanda 1 (20 kg), tanda 2 (1 kg)\nEstadísticas: niños 2, entregados 2, sin entrega 0, regalos libres 0, tandas 2",
+                "Distingue los estados libre, asignado y entregado. Comprueba todas las condiciones antes de modificar un registro."
+            ]
+        ];
 
-#rules,#story{white-space:pre-line;line-height:1.65}pre{line-height:1.5}
-#rules{white-space:pre-wrap;line-height:1.6}#story{line-height:1.6}#hintText[hidden]{display:none}</style><div id="snow" aria-hidden="true"></div><div id="confetti" aria-hidden="true"></div><div id="giftScene" hidden aria-hidden="true"><div class="spark">✦ ✧ ✦</div><div class="gift"><div class="lid"></div></div><h2>¡Un nuevo desafío!</h2></div><div id="toast" role="status" hidden></div><main><h1>🎄 Advent of Code 2026</h1><p>1.º DAM · 24 desafíos en Java</p><p id="status"></p><div class="progress" role="progressbar" aria-label="Retos completados" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><span id="progressFill"></span></div><svg id="tree" viewBox="0 0 360 420"><path fill="#286447" d="M180 20 90 140 120 140 48 235 85 235 8 350 352 350 275 235 312 235 240 140 270 140Z"/><rect x="160" y="350" width="40" height="50" fill="#80573b"/><text x="180" y="35" text-anchor="middle" fill="#ffd778" font-size="36">★</text></svg><p><small>Rojo: disponible · Verde oscuro: bloqueado · Dorado: completado</small></p><p id="countdown"></p></main><dialog id="modal"><button onclick="modal.close()" style="float:right">Cerrar</button><h2 id="heading"></h2><p id="story"></p><h3>Requisitos</h3><p id="rules"></p><h3>Ejemplos de ejecución</h3><h4>Ejemplo 1</h4><pre id="examples"></pre><h4>Ejemplo 2</h4><pre id="example2"></pre><button id="hintButton" type="button" aria-expanded="false" style="background:#f4dca2;color:#18392e">💡 Mostrar pista</button><p id="hintText" hidden style="background:#fff0c8;padding:14px;border-radius:8px"></p><p>Se garantiza el tipo de dato solicitado. Valida los rangos y vuelve a pedir los valores incorrectos. No utilices contenidos no estudiados en clase.</p><button id="done">Marcar como completado</button></dialog><script>
-const retos=[["La expedición de regalos", "En la víspera de Navidad, el responsable de logística ha descubierto que las etiquetas de las cajas se asignan por pueblo. Una caja parcialmente llena no puede aprovecharse para otro destino. Necesita un informe antes de contratar los vehículos.", "Solicita los regalos de cada uno de los tres pueblos (cajas de 12 regalos y furgonetas de 8 cajas) (0–500). No mezcles pueblos en una caja. Calcula cajas completas y parciales por pueblo, cajas totales, furgonetas necesarias y plazas de caja libres.\n\nPara cada pueblo distingue las cajas llenas de la última caja parcial. Si no hay regalos, no se reserva ninguna caja. Los vehículos se comparten entre destinos.\n\nDatos y reglas adicionales:\nHay exactamente tres pueblos. Cada caja admite como máximo 12 regalos y cada furgoneta transporta hasta 8 cajas, completas o parciales. Todos los regalos deben viajar. Una caja parcial contiene entre 1 y 11 regalos. Una plaza libre es un hueco para una caja en una furgoneta contratada, no un hueco para un regalo.\n\nCasos especiales: Si los tres pueblos tienen cero regalos, no se necesita ningún vehículo.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Pueblo 1: -1 → error; 13\nPueblo 2: 24\nPueblo 3: 0\nCajas completas: 1, 2, 0\nCajas parciales: 1, 0, 0\nTotal regalos: 37\nTotal cajas: 4\nFurgonetas: 1\nPlazas libres: 4", "Pueblo 1: 96\nPueblo 2: 1\nPueblo 3: 0\nCajas completas: 8, 0, 0\nCajas parciales: 0, 1, 0\nTotal regalos: 97\nTotal cajas: 9\nFurgonetas: 2\nPlazas libres: 7", "Piensa qué representan el cociente y el resto de dividir los regalos entre 12. Repite el razonamiento con las cajas y las furgonetas."], ["La caja registradora", "La tienda del Polo Norte quiere automatizar sus facturas porque los descuentos de socios y las promociones están provocando errores en caja. El cliente debe conocer cada concepto antes de pagar.", "Lee cantidad de juguetes (1–20), precio unitario positivo y si es socio (0/1). Descuento por subtotal: desde 100 € 15%, desde 50 € 10%; socio 5% adicional sobre precio rebajado. Envío 5 € si el importe rebajado es inferior a 75 €.\n\nAplica únicamente el mayor descuento general que corresponda. Después aplica el descuento de socio y finalmente decide si se cobra el envío. Presenta importes con dos decimales.\n\nDatos y reglas adicionales:\nTodos los juguetes de la compra tienen el mismo precio unitario, entre 0,01 y 1000 euros. Por debajo de 50 euros no hay descuento general. El envío se decide después de ambos descuentos. Redondea solo al mostrar los importes.\n\nCasos especiales: Comprueba compras de exactamente 50, 75 y 100 euros.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Cantidad: 0 → error; 5\nPrecio: 20\nSocio: 2 → error; 1\nSubtotal: 100,00 €\nDescuento general: 15,00 €\nDescuento socio: 4,25 €\nEnvío: 0,00 €\nTotal: 80,75 €", "Cantidad: 3\nPrecio: 25\nSocio: 0\nSubtotal: 75,00 €\nDescuento general: 7,50 €\nDescuento socio: 0,00 €\nEnvío: 5,00 €\nTotal: 72,50 €", "Calcula los importes por etapas; no sumes directamente los porcentajes de descuento."], ["Turnos de fabricación", "Tres elfos han recibido un pedido urgente. Cada uno tiene un ritmo inicial diferente, pero mejora su productividad cada jornada. El encargado necesita saber cuándo podrá enviar el pedido completo.", "Lee objetivo positivo y producción inicial de cada elfo (1–20). Cada día cada elfo produce su cantidad inicial más el número de días anteriores. Detén la simulación al final del primer día que alcance el objetivo. Muestra producción individual y exceso.\n\nLos tres trabajan todos los días, incluso el último. No se interrumpe una jornada cuando se alcanza el objetivo. Muestra el total diario y acumulado, además del resumen individual.\n\nDatos y reglas adicionales:\nEl objetivo es un entero de 1 a 10000. La producción inicial se introduce por separado para cada uno de los tres elfos. El día 1 producen exactamente su cantidad inicial; el día 2, una unidad adicional cada uno, y así sucesivamente.\n\nCasos especiales: El objetivo puede alcanzarse el primer día.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Objetivo: 0 → error; 20\nProducciones iniciales: 2, 3, 4\nDía 1: 9; acumulado 9\nDía 2: 12; acumulado 21\nTotales individuales: 5, 7, 9\nDías: 2; exceso: 1", "Objetivo: 6\nProducciones iniciales: 1, 2, 3\nDía 1: 6; acumulado 6\nTotales individuales: 1, 2, 3\nDías: 1; exceso: 0", "Distingue la producción de una jornada de la producción acumulada."], ["La clave de seguridad", "El almacén de regalos especiales dispone de un teclado numérico. Tras varios accesos indebidos, el responsable de seguridad quiere limitar los intentos sin penalizar errores de formato numérico.", "Lee claves hasta acertar o agotar cinco intentos válidos. Una clave es correcta si sus cifras suman 18, es par y no contiene cifras repetidas. Los valores fuera de 1000–9999 no consumen intento.\n\nInforma de si cada clave cumple las condiciones y de los intentos restantes. Una clave fuera del rango se vuelve a pedir sin descontar intentos. Finaliza inmediatamente al acertar o al consumir cinco intentos válidos.\n\nDatos y reglas adicionales:\nCada entrada es un entero. Una clave dentro del rango consume un intento aunque incumpla varias condiciones. Si se agotan los cinco intentos, muestra acceso denegado. No se exige una clave secreta concreta.\n\nCasos especiales: Una clave con cifras repetidas nunca es válida, aunque sea par y sume 18.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Clave: 99 → fuera de rango\nClave: 9990 → incorrecta; quedan 4 intentos\nClave: 3456 → correcta\nAcceso concedido en 2 intentos.", "Clave: 1234 → incorrecta; quedan 4\nClave: 1112 → incorrecta; quedan 3\nClave: 1235 → incorrecta; quedan 2\nClave: 9876 → incorrecta; queda 1\nClave: 1000 → incorrecta; quedan 0\nAcceso denegado.", "Comprueba por separado la suma, la paridad y si alguna cifra coincide con otra."], ["El abeto luminoso", "El equipo de decoración quiere imprimir abetos de distintos tamaños en la consola para felicitar a los trabajadores. Todos deben mantener la simetría y alternar sus adornos.", "Lee altura impar entre 3 y 15. Dibuja filas centradas de 1,3,5... caracteres; alterna filas de * y + empezando por *. Añade dos filas de tronco centrado.\n\nLa altura indicada corresponde solo a la copa. Cada fila aumenta dos caracteres respecto a la anterior. Centra el tronco respecto a la base y no añadas filas vacías dentro del dibujo.\n\nDatos y reglas adicionales:\nLa altura es el número de filas de la copa, no la altura total. La base mide 2 × altura − 1 caracteres. Cada fila usa un único símbolo y los espacios iniciales necesarios para centrarla. El tronco tiene un carácter | por fila.\n\nCasos especiales: Prueba las alturas mínima y máxima.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Altura: 4 → error; 3\n  *\n +++\n*****\n  |\n  |", "Altura: 5\n    *\n   +++\n  *****\n +++++++\n*********\n    |\n    |", "Relaciona el número de fila con los espacios iniciales y la cantidad de adornos."], ["La carrera de renos", "Antes de iniciar el reparto, Papá Noel organiza una carrera para comprobar el estado de sus renos. El juez necesita un marcador que no favorezca al reno que se procesa primero.", "Lee longitud 20–200. Cada turno los tres avanzan aleatoriamente 1–10 metros. Muestra posiciones por turno, ganadores que crucen la meta en el mismo turno y número de turnos.\n\nCada turno deben avanzar los tres antes de comprobar si termina la carrera. Todos los que alcancen o superen la meta en ese turno son ganadores.\n\nDatos y reglas adicionales:\nParticipan exactamente tres renos numerados del 1 al 3, todos en posición cero. Los avances son enteros independientes y se generan de nuevo cada turno. No recortes las posiciones al llegar a la meta.\n\nCasos especiales: Los resultados aleatorios pueden variar.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Longitud: 10 → error; 20\nTurno 1: 8, 6, 9\nTurno 2: 15, 13, 16\nTurno 3: 21, 19, 23\nGanadores: 1 y 3; turnos: 3", "Longitud: 20\nTurno 1: 10, 4, 5\nTurno 2: 20, 12, 14\nGanador: 1; turnos: 2", "Actualiza todas las posiciones antes de decidir si hay ganadores."], ["Mensajes cifrados", "Los elfos intercambian mensajes sobre los regalos sorpresa. Para dificultar su lectura han acordado un sistema sencillo que oculta las vocales y cambia el sentido de lectura.", "Lee un mensaje no vacío. Invierte el orden y sustituye vocales (mayúsculas y minúsculas) por *. Cuenta sustituciones. Conserva espacios y demás caracteres.\n\nConsidera vocales a, e, i, o, u en ambos casos; conserva las vocales acentuadas y los demás caracteres. No elimines espacios. Muestra el mensaje transformado y el número de sustituciones.\n\nDatos y reglas adicionales:\nSe introduce una línea completa. Solo se rechaza una cadena de longitud cero; los espacios cuentan como caracteres. Cada vocal sustituida cuenta una vez.\n\nCasos especiales: Un mensaje sin vocales también debe invertirse.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Mensaje vacío → error\nMensaje: Hola 2\nCifrado: 2 *l*H\nSustituciones: 2", "Mensaje: XYZ 123\nCifrado: 321 ZYX\nSustituciones: 0", "Recorre los caracteres desde el final y decide qué carácter añadir al resultado."], ["Control de acceso", "El nuevo portal de trabajadores exige contraseñas seguras. Los elfos se quejan de que el sistema antiguo solo informa de un error cada vez.", "Lee contraseñas hasta que una sea válida. Exige 8–16 caracteres, dos dígitos como mínimo, una mayúscula, una minúscula y ningún espacio. Muestra todos los requisitos incumplidos.\n\nComprueba todas las condiciones en cada intento y muestra todos los incumplimientos antes de pedir otra contraseña. Considera dígitos del 0 al 9.\n\nDatos y reglas adicionales:\nPara las letras mayúsculas y minúsculas considera A-Z y a-z. Los símbolos especiales están permitidos; el espacio ordinario no. No hay límite de intentos.\n\nCasos especiales: Una contraseña de longitud correcta puede incumplir varios requisitos.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Contraseña: abc\nErrores: longitud, faltan dígitos, falta mayúscula\nContraseña: Noel2026\nContraseña válida.", "Contraseña: AB12 CD3\nErrores: falta minúscula, contiene espacio\nContraseña: Elf12abc\nContraseña válida.", "Usa indicadores o contadores independientes para cada requisito."], ["El reparto urgente", "El trineo de emergencia no puede volver al almacén durante el recorrido. Cada familia ha solicitado una cantidad concreta de regalos y no acepta entregas incompletas.", "Lee stock 1–100 y número de casas 1–30. Solicita demanda 1–5 por casa. Si no cabe una entrega completa, sáltala y continúa. Muestra entregas, casas sin atender y sobrante.\n\nProcesa todas las casas en orden, incluso si se agota el stock. Registra las casas atendidas y rechazadas y el stock tras cada decisión.\n\nDatos y reglas adicionales:\nCada casa tiene un identificador consecutivo desde 1. Una entrega rechazada no consume regalos. El stock nunca puede ser negativo. Al terminar indica también cuántas casas hay en cada grupo.\n\nCasos especiales: Una casa rechazada no impide atender las siguientes.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Stock: 6\nCasas: 3\nDemanda casa 1: 0 → error; 4 → entregada; quedan 2\nCasa 2: 5 → rechazada\nCasa 3: 2 → entregada\nAtendidas: 1, 3 (2 casas); rechazadas: 2 (1 casa); sobrante: 0", "Stock: 2\nCasas: 2\nCasa 1: 3 → rechazada; quedan 2\nCasa 2: 1 → entregada; queda 1\nAtendidas: 2 (1 casa); rechazadas: 1 (1 casa); sobrante: 1", "Antes de restar una demanda, comprueba si puedes atenderla completa."], ["La lista de nombres", "El departamento de cartas necesita revisar su registro de nombres antes de imprimir etiquetas. Algunos nombres coinciden y otros tienen la misma longitud.", "Lee N entre 1 y 30 y nombres no vacíos. Busca nombre más largo (todos si empatan), cuenta coincidencias exactas de un nombre y nombres que comienzan por una letra sin distinguir mayúsculas.\n\nConserva el orden de registro. Para la búsqueda exacta distingue mayúsculas y minúsculas; para la inicial no. Solicita una única letra para la consulta.\n\nDatos y reglas adicionales:\nLos nombres pueden repetirse y se leen como líneas completas no vacías. La longitud incluye espacios. La inicial debe ser una sola letra A-Z o a-z. Muestra los nombres empatados en orden de entrada, incluso si se repiten.\n\nCasos especiales: Si todos tienen la misma longitud, muestra todos.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "N: 0 → error; 3\nNombres: Ana, Alba, Luis\nBuscar: Ana\nInicial: a\nMás largos: Alba, Luis\nCoincidencias: 1; inicial: 2", "N: 3\nNombres: Ana, ana, Ana\nBuscar: Ana\nInicial: A\nMás largos: Ana, ana, Ana\nCoincidencias: 2; inicial: 3", "Primero determina la longitud máxima y después localiza todos los nombres que la tienen."], ["Amigo invisible", "Los trabajadores celebran un amigo invisible y necesitan un sorteo justo que no deje a nadie sin regalo.", "Lee 2–20 nombres distintos. Genera asignaciones aleatorias sin que nadie se regale a sí mismo y sin repetir destinatarios. Muestra todas las parejas.\n\nLos nombres deben ser no vacíos y distintos sin distinguir mayúsculas. Cada participante aparece exactamente una vez como remitente y destinatario.\n\nDatos y reglas adicionales:\nLos nombres deben ser no vacíos y distintos sin distinguir mayúsculas. Cada participante entrega y recibe exactamente un regalo. Se permiten parejas recíprocas. El sorteo debe terminar también con dos personas.\n\nCasos especiales: Con dos participantes solo existe una asignación válida.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Participantes: 1 → error; 3\nAna, Ana → repetido; Luis, Eva\nSorteo posible: Ana → Eva; Luis → Ana; Eva → Luis", "Participantes: 2\nNombres: Ana, Luis\nAna → Luis\nLuis → Ana", "Una lista mezclada puede servir para formar un círculo de entregas."], ["Cinta transportadora", "Una cinta circular transporta paquetes entre puestos. El operario puede desplazarla varias posiciones en cualquiera de los dos sentidos sin retirar paquetes.", "Lee 2–20 identificadores y órdenes de movimiento: positivo derecha, negativo izquierda, cero finaliza. Aplica cada rotación y muestra el estado. Limita órdenes a -100..100.\n\nSolicita identificadores positivos distintos. Muestra la cinta después de cada orden válida; cero termina sin modificarla.\n\nDatos y reglas adicionales:\nLos identificadores son enteros positivos distintos. La cinta es circular: lo que sale por un extremo entra por el contrario. Cada orden se aplica al estado resultante de la anterior.\n\nCasos especiales: Un desplazamiento igual al tamaño deja la cinta igual.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Cantidad: 4\nCinta: 1,2,3,4\nOrden: 101 → error; 2\nEstado: 3,4,1,2\nOrden: -1\nEstado: 4,1,2,3\nOrden: 0 → fin", "Cantidad: 3\nCinta: 8,9,10\nOrden: -4\nEstado: 9,10,8\nOrden: 3\nEstado: 9,10,8\nOrden: 0 → fin", "Una rotación de tantas posiciones como elementos deja la cinta igual."], ["El regalo perdido", "Durante el inventario se descubre que falta exactamente un regalo de un lote numerado consecutivamente. Los restantes han llegado desordenados.", "Lee N entre 2 y 100 y N-1 identificadores distintos entre 1 y N. Rechaza duplicados y fuera de rango. Encuentra el ausente sin ordenar obligatoriamente.\n\nNo avances el registro si el identificador es inválido o repetido. Una vez registrados todos los presentes, identifica el único ausente.\n\nDatos y reglas adicionales:\nHay exactamente un identificador ausente. Cada entrada inválida se repite sin ocupar una posición. Los identificadores válidos no tienen por qué llegar ordenados.\n\nCasos especiales: El ausente puede ser el primero o el último.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "N: 5\nCódigos: 4, 4 → repetido; 1, 6 → error; 2, 5\nFalta: 3", "N: 2\nCódigo: 2\nFalta: 1", "Compara los identificadores esperados con los recibidos."], ["Carga inteligente", "El responsable de carga debe aprovechar el espacio disponible sin alterar el orden de llegada de los paquetes. Los que no caben esperan al siguiente viaje.", "Lee capacidad 1–100 y N pesos positivos. Carga en orden, saltando los que no caben. Muestra índices cargados y rechazados, peso y espacio restante.\n\nSolicita entre 1 y 50 regalos y pesos enteros positivos. Identifica cada regalo por su posición desde 1. No descargues regalos ya aceptados.\n\nDatos y reglas adicionales:\nIntroduce N entre 1 y 50 y pesos enteros de 1 a 100 kg. Los regalos se identifican por su orden de entrada. No se permite reorganizar la carga ni retirar regalos ya cargados.\n\nCasos especiales: Puede ocurrir que ningún regalo quepa.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Capacidad: 10\nCantidad: 4\nPesos: 6, 0 → error; 5, 4, 2\nCargados: 1,3; rechazados: 2,4\nPeso: 10; libre: 0", "Capacidad: 5\nCantidad: 3\nPesos: 6,7,8\nCargados: ninguno; rechazados: 1,2,3\nPeso: 0; libre: 5", "Mantén el peso acumulado de los regalos aceptados, no el de todos los regalos."], ["Marcador de renos", "Tres jueces puntúan la actuación de cada reno. Para reducir el efecto de una valoración baja, el reglamento elimina una única nota mínima.", "Lee 2–10 renos y tres puntuaciones enteras 0–10 por reno. Descarta la menor de cada uno y suma las otras dos. Muestra todos los ganadores y su puntuación.\n\nMuestra las tres notas, la nota descartada y el resultado de cada reno. Si hay empate en la menor nota, elimina solo una.\n\nDatos y reglas adicionales:\nLos renos se identifican por su orden de registro. Cada uno recibe exactamente tres notas válidas. Si la menor nota aparece varias veces, descarta solo una.\n\nCasos especiales: Tres notas iguales cuentan como dos notas tras el descarte.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Renos: 3\nNotas: 8,9,10 / 10,9,0 / 7,11 → error; 8,9\nTotales: 19,19,17\nGanadores: 1 y 2", "Renos: 2\nNotas: 5,5,5 / 4,4,9\nTotales: 10,13\nGanador: 2; puntuación: 13", "La suma de las tres notas menos la menor equivale a conservar las dos mejores."], ["Clasificación del almacén", "El almacén dispone de dos zonas de clasificación según el peso entero de los paquetes. Los operarios necesitan reorganizar el listado sin alterar el orden de llegada dentro de cada zona.", "Lee N entre 1 y 50 y pesos positivos. Coloca pares antes de impares conservando el orden relativo. Muestra ambos grupos y sus pesos totales.\n\nMuestra el listado original, el reorganizado, la cantidad y el peso acumulado de cada grupo.\n\nDatos y reglas adicionales:\nLos pesos son enteros de 1 a 1000 gramos. No elimines duplicados ni ordenes numéricamente los grupos. Si un grupo está vacío, su cantidad y peso total son cero.\n\nCasos especiales: Uno de los grupos puede estar vacío.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "N: 5\nPesos: 3,2,0 → error; 5,4,2\nOrden: 2,4,2,3,5\nPares: 3; peso 8\nImpares: 2; peso 8", "N: 3\nPesos: 7,3,7\nOrden: 7,3,7\nPares: 0; peso 0\nImpares: 3; peso 17", "Puedes recorrer los datos más de una vez para conservar el orden de cada grupo."], ["Registro duplicado", "Un lector de etiquetas ha registrado varias veces algunos paquetes. El encargado necesita limpiar el inventario sin perder información sobre cuántas lecturas hubo.", "Lee N entre 1 y 50 y códigos positivos. Construye un array de tamaño exacto sin repetidos, conservando el orden. Muestra frecuencia de cada código y número de registros eliminados.\n\nLos códigos deben ser positivos. El resultado debe tener exactamente tantas posiciones como códigos distintos, sin huecos.\n\nDatos y reglas adicionales:\nLos códigos son enteros de 1 a 9999. El resultado contiene exactamente una aparición de cada código. La frecuencia se refiere al registro original, no al limpio.\n\nCasos especiales: Comprueba un registro sin duplicados y otro con todos iguales.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "N: 6\nCódigos: 4,2,4,4,2,7\nRegistro limpio: 4,2,7\nFrecuencias: 4→3; 2→2; 7→1\nEliminados: 3", "N: 3\nCódigos: 9,9,9\nRegistro limpio: 9\nFrecuencia: 9→3\nEliminados: 2", "Antes de añadir un código al resultado, comprueba si ya apareció."], ["Luces rebeldes", "La iluminación de la plaza funciona con un controlador que cambia el estado de determinadas bombillas en cada ronda. El electricista quiere predecir el resultado sin encender la instalación.", "Lee N entre 1 y 100. Todas empiezan apagadas. En ronda k invierte las posiciones múltiplos de k (desde 1). Ejecuta N rondas y muestra las luces encendidas.\n\nNumeración desde 1. En cada ronda cambia únicamente las bombillas cuya posición sea múltiplo del número de ronda. Muestra el estado tras cada ronda.\n\nDatos y reglas adicionales:\nRepresenta apagado con 0 y encendido con 1 al mostrar cada ronda. Invertir significa cambiar encendido por apagado o viceversa. Muestra el estado tras cada ronda y las posiciones finales numeradas desde 1.\n\nCasos especiales: Con una sola bombilla se realiza una única ronda.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "N: 0 → error; 4\nRonda 1: 1111\nRonda 2: 1010\nRonda 3: 1000\nRonda 4: 1001\nEncendidas: 1,4; total 2", "N: 3\nRonda 1: 111\nRonda 2: 101\nRonda 3: 100\nEncendidas: 1; total 1", "Recuerda que las posiciones del enunciado empiezan en 1, aunque los índices de Java empiezan en 0."], ["Mapa de regalos", "El almacén dispone de estanterías organizadas en filas y columnas. Para una inspección se necesita simular la ubicación de los regalos y localizar las zonas sin mercancía.", "Lee dimensiones 2–10 y cantidad de regalos 1–filas*columnas. Colócalos aleatoriamente sin repetir. Muestra matriz, todas las filas con máximo de regalos y columnas vacías.\n\nCada celda admite un solo regalo. Usa 1 para ocupado y 0 para vacío. Numera filas y columnas desde 1 al mostrar resultados.\n\nDatos y reglas adicionales:\nSolicita primero filas y columnas, ambas enteras entre 2 y 10. Después solicita la cantidad de regalos. Todas las filas empatadas en el máximo deben aparecer en orden ascendente.\n\nCasos especiales: Si no hay columnas vacías, indícalo expresamente.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Filas: 2; columnas: 3\nRegalos: 7 → error; 2\nMapa posible:\n1 0 1\n0 0 0\nFila con máximo: 1\nColumna vacía: 2", "Filas: 2; columnas: 2\nRegalos: 4\nMapa:\n1 1\n1 1\nFilas con máximo: 1,2 (2 regalos)\nColumnas vacías: ninguna", "Comprueba que una celda esté libre antes de colocar un regalo. Después cuenta por filas y por columnas."], ["Laberinto", "Un elfo se ha quedado encerrado en el almacén. El usuario debe guiarlo hasta la salida mediante órdenes de movimiento, evitando estanterías y paredes.", "Usa mapa fijo 3x4: 0001/1100/0000 (1 pared). Inicio (0,0), meta (2,3). Lee W,A,S,D, rechaza movimientos inválidos sin contarlos. Muestra mapa y movimientos válidos.\n\nMuestra el mapa inicial y después de cada movimiento válido. W arriba, S abajo, A izquierda, D derecha; acepta minúsculas. Las órdenes desconocidas tampoco cuentan.\n\nDatos y reglas adicionales:\nLas coordenadas se expresan como (fila, columna), empezando en cero. E representa al elfo y M la meta; las casillas transitables son 0. No hay límite de órdenes. Una orden inválida deja el mapa intacto.\n\nCasos especiales: No se puede atravesar una pared ni salir de la cuadrícula.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Mapa inicial: E001 / 1100 / 000M\nA → fuera; S → pared; X → orden inválida\nD,D,S,S,D\nMeta alcanzada en 5 movimientos.", "D → 0E01 / 1100 / 000M\nD → 00E1 / 1100 / 000M\nD → pared\nS → 0001 / 11E0 / 000M\nD → 0001 / 110E / 000M\nS → 0001 / 1100 / 000E\nMeta alcanzada en 5 movimientos.", "Calcula primero las coordenadas candidatas y comprueba sus límites antes de acceder al mapa."], ["Batalla de nieve", "Dos equipos de elfos celebran un torneo de bolas de nieve. Cada jugador tiene recursos limitados y queda eliminado cuando pierde toda su vida.", "Crea clase Elfo con nombre, vida inicial 30 y 3 bolas. Dos equipos de tres. Alterna equipos; cada turno un elfo vivo con bolas ataca a un rival vivo al azar, daño 5–20. Si un equipo no puede atacar, pasa turno. Termina al eliminar un equipo o agotar ataques de ambos.\n\nSelecciona al azar tanto al atacante elegible como al rival vivo. Resta una bola por ataque y limita la vida mínima a cero. Muestra cada ataque y el estado de ambos equipos. Si se agotan los ataques, gana la mayor vida total.\n\nDatos y reglas adicionales:\nUsa nombres fijos Ana, Eva, Leo para el equipo A y Luis, Mia, Noa para B; no se solicitan datos al usuario. Empieza A. Si un equipo pierde todos sus miembros, el otro gana inmediatamente. Si ambos carecen de atacantes, compara la vida total restante; igualdad significa empate.\n\nCasos especiales: Un elfo eliminado no puede atacar ni ser objetivo.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Ejemplo de turno: Ana ataca a Luis; daño 12; vida anterior 8; vida final 0; bolas de Ana: 2.\nFinal posible: ambos equipos sin ataques disponibles, vidas 25 y 25 → empate.", "Ejemplo de turno: Eva (3 bolas) ataca a Mia (30 de vida), daño 15.\nEva: 2 bolas; Mia: 15 de vida.\nEjemplo de final: A conserva 18 puntos de vida y B conserva 0 → gana A.", "Antes de elegir al azar, identifica quiénes pueden atacar y quiénes pueden recibir ataques."], ["Fábrica de juguetes", "La fábrica necesita sustituir su registro en papel por una aplicación de consola que permita controlar pedidos pendientes y trabajos terminados.", "Crea clase Juguete con código, nombre, minutos y estado. Array de 10 juguetes. Menú: registrar, fabricar por código, listar pendientes, sumar minutos fabricados, salir. Rechaza códigos repetidos, tiempos no positivos, códigos inexistentes y fabricación repetida.\n\nMenú: 1 registrar, 2 fabricar, 3 pendientes, 4 total minutos, 0 salir. Código positivo, nombre no vacío, minutos enteros positivos. Repite el menú tras cada operación y rechaza opciones inválidas o registros con almacén lleno.\n\nDatos y reglas adicionales:\nCada juguete comienza pendiente. Fabricar cambia su estado a fabricado y no lo elimina. Los minutos se suman solo para juguetes fabricados. Si un registro tiene un código repetido o el almacén está lleno, cancela esa operación y vuelve al menú. Los campos fuera de rango se vuelven a pedir.\n\nCasos especiales: Fabricar un código inexistente no modifica el inventario.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Opción 9 → error\n1: código 7, Tren, 12 → registrado\n1: código 7 → duplicado\n2: código 7 → fabricado\n2: código 7 → ya fabricado\n3: sin pendientes\n4: 12 minutos\n0: fin", "1: código 1, Oso, 8 → registrado\n1: código 2, Tren, 5 → registrado\n2: código 2 → fabricado\n3: 1, Oso, 8 minutos\n4: 5 minutos\n0: fin", "Busca el código en los juguetes registrados antes de cambiar su estado."], ["Ruta del trineo", "El navegador del trineo ha fallado. Papá Noel necesita una ruta sencilla que elija en cada parada la vivienda pendiente más próxima, sin visitar ninguna dos veces.", "Crea clase Casa con identificador y coordenadas. Lee 2–10 casas, coordenadas -20..20, distintas y no (0,0). Usa distancia euclídea. Empate: menor código (asignado por orden). Regresa al origen y muestra ruta y distancia total.\n\nNumera las casas según su registro. Calcula la distancia en línea recta y acumula todos los trayectos, incluido el regreso. Muestra la distancia final con dos decimales.\n\nDatos y reglas adicionales:\nLas coordenadas son enteras. La distancia entre dos puntos es la raíz cuadrada de la suma de los cuadrados de sus diferencias en X e Y. Si una coordenada está fuera de rango o la pareja está repetida, vuelve a solicitar la pareja completa. No redondees distancias antes de comparar.\n\nCasos especiales: Si dos casas están a igual distancia, elige la de menor identificador.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Casas: 2\nCasa 1: (0,0) → error; (3,0)\nCasa 2: (0,4)\nRuta: origen → 1 → 2 → origen\nTramos: 3, 5, 4\nTotal: 12,00", "Casas: 2\nCasa 1: (1,0)\nCasa 2: (-1,0)\nRuta: origen → 1 → 2 → origen\nTramos: 1, 2, 1\nTotal: 4,00", "En cada parada busca el mínimo únicamente entre las casas aún no visitadas."], ["Salvemos la Navidad", "A pocas horas de Navidad, el sistema central de reparto se ha averiado. El nuevo programa debe gestionar el registro, la asignación y el transporte sin perder el estado de los regalos.", "Crea clases Niño y Regalo. Arrays de capacidad 10. Menú para registrar niños (conducta 0–10) y regalos (peso positivo), asignar un regalo libre a un niño sin regalo con conducta >=5, repartir regalos asignados por tandas de capacidad 20 kg y mostrar estadísticas. Rechaza códigos repetidos, regalos de más de 20 kg y operaciones incompatibles. En cada tanda recorre en orden de registro y salta los que no caben.\n\nMenú: 1 registrar niño, 2 registrar regalo, 3 asignar por códigos, 4 repartir, 5 estadísticas, 0 salir. Usa códigos positivos únicos dentro de cada registro, nombres no vacíos y pesos enteros de 1 a 20. Un regalo entregado no vuelve a estar disponible. Reparte solo asignaciones pendientes hasta agotarlas; cada tanda empieza vacía. Muestra niños registrados, entregados y sin entrega, regalos libres y tandas realizadas.\n\nDatos y reglas adicionales:\nCada niño puede tener como máximo un regalo durante toda la ejecución. Los regalos pasan de libre a asignado y después a entregado. Los niños con conducta inferior a 5 no pueden recibir regalos. El reparto recorre los regalos por orden de registro en cada tanda; cada tanda admite 20 kg y entrega todos los regalos cargados. Las tandas realizadas se acumulan durante toda la ejecución. Las operaciones incompatibles se cancelan sin modificar datos y vuelven al menú.\n\nCasos especiales: Controla registros llenos, códigos inexistentes y asignaciones repetidas.\n\nValidación: se garantiza el tipo de dato solicitado. Si un valor no cumple las restricciones, informa del error y vuelve a solicitarlo cuando corresponda.", "Niños: Ana(8), Luis(4), Eva(9)\nRegalos: 12 y 10 kg\nAsignar a Luis → error\nAsignar a Ana y Eva → correcto\nRepartir: tanda 1: 12 kg; tanda 2: 10 kg\nEntregados: 2; niños sin entrega: 1\nRepartir de nuevo: sin pendientes", "Registrar Ana (5), código 1; Eva (9), código 2\nRegistrar regalo 1 (20 kg), regalo 2 (1 kg)\nAsignar regalo 1 a Ana → correcto\nAsignar regalo 2 a Ana → error\nAsignar regalo 2 a Eva → correcto\nRepartir: tanda 1 (20 kg), tanda 2 (1 kg)\nEstadísticas: niños 2, entregados 2, sin entrega 0, regalos libres 0, tandas 2", "Distingue los estados libre, asignado y entregado. Comprueba todas las condiciones antes de modificar un registro."]];
-const svg=document.getElementById('tree'), ns='http://www.w3.org/2000/svg';const saved=JSON.parse(localStorage.getItem('adviento2026')||'[]');let active=0;function dateParts(){return Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));}function available(){let p=dateParts();return +p.year>2026?24:+p.year<2026||+p.month<12?0:Math.min(24,+p.day)}function render(){svg.querySelectorAll('g').forEach(g=>g.remove());let n=0;[2,3,4,5,5,5].forEach((count,row)=>{for(let j=0;j<count;j++){let i=n++,x=180+(j-(count-1)/2)*54,y=82+row*49;let g=document.createElementNS(ns,'g');g.setAttribute('class',i<available()?'ball':'locked');g.innerHTML=`<circle cx="${x}" cy="${y}" r="21" fill="${saved.includes(i)?'#b68a36':i<available()?'#b73542':'#183d32'}" stroke="#d7c18a"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="white" font-size="15">${i+1}${i>=available()?' ·':''}</text>`;g.setAttribute('role','button');g.setAttribute('tabindex',i<available()?'0':'-1');g.setAttribute('aria-label',`Día ${i+1}${i>=available()?' bloqueado':''}`);g.onclick=()=>{if(i>=available()){g.classList.remove("shake");void g.getBoundingClientRect();g.classList.add("shake");notify(`El reto ${i+1} se abre el ${i+1} de diciembre`);return}openDay(i)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openDay(i)};svg.append(g)}});document.getElementById("progressFill").style.width=(saved.length/24*100)+"%";document.querySelector(".progress").setAttribute("aria-valuenow",saved.length);statusEl.textContent=`${available()} retos disponibles · ${saved.length} completados`;}const statusEl=document.getElementById('status');let opening=false;function openDay(i){if(i>=available()||opening)return;opening=true;const scene=document.getElementById("giftScene");scene.hidden=false;setTimeout(()=>{scene.hidden=true;opening=false;showDay(i)},matchMedia("(prefers-reduced-motion: reduce)").matches?0:1250)}function showDay(i){active=i;let r=retos[i];heading.textContent=`Día ${i+1}. ${r[0]}`;story.textContent=r[1];rules.textContent=r[2];examples.textContent=r[3];document.getElementById("example2").textContent=r[4];document.getElementById("hintText").textContent=r[5];document.getElementById("hintText").hidden=true;document.getElementById("hintButton").textContent="💡 Mostrar pista";document.getElementById("hintButton").setAttribute("aria-expanded","false");done.textContent=saved.includes(i)?'Desmarcar completado':'Marcar como completado';modal.showModal()}document.getElementById("hintButton").onclick=()=>{const h=document.getElementById("hintText"),b=document.getElementById("hintButton");h.hidden=!h.hidden;b.textContent=h.hidden?"💡 Mostrar pista":"Ocultar pista";b.setAttribute("aria-expanded",String(!h.hidden));};done.onclick=()=>{let p=saved.indexOf(active);if(p<0){saved.push(active);celebrate();notify(saved.length===24?"¡Has completado todos los retos!":"¡Reto completado! 🎉");}else saved.splice(p,1);localStorage.setItem('adviento2026',JSON.stringify(saved));modal.close();render()};function tick(){let a=available();if(a===24){countdown.textContent='Todos los retos disponibles';return}let target=Date.UTC(2026,11,a+1)-3600000;let s=Math.max(0,Math.floor((target-Date.now())/1000));countdown.textContent=`Próximo reto en ${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s`;if(a!==last){last=a;render()}}let last=available();render();tick();setInterval(tick,1000);
-
-let toastTimer;function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3200)}
-for(let i=0;i<48;i++){let f=document.createElement('span');f.className='flake';f.textContent=i%3?'❄':'•';f.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*15}px;opacity:${.25+Math.random()*.6};animation-duration:${7+Math.random()*12}s;animation-delay:${-Math.random()*18}s`;document.getElementById('snow').append(f)}
-const colors=['#ffd36b','#f77c88','#8ee8d0','#a8c9ff'];for(let row=0;row<6;row++){let y=65+row*48;let width=24+row*23;for(let j=0;j<5;j++){let c=document.createElementNS(ns,'circle');c.setAttribute('cx',180-width+j*width/2);c.setAttribute('cy',y+Math.sin(j*Math.PI/4)*9);c.setAttribute('r','3');c.setAttribute('fill',colors[(row+j)%4]);c.setAttribute('class','light');c.style.animationDelay=`${(row+j)*.23}s`;svg.insertBefore(c,svg.querySelector('g'))}}
-function celebrate(){let layer=document.getElementById('confetti');for(let i=0;i<85;i++){let c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${colors[i%4]};animation-delay:${Math.random()*.6}s;animation-duration:${1.4+Math.random()}s`;layer.append(c);setTimeout(()=>c.remove(),3200)}}
-</script></html>
+        const svg=document.getElementById('tree'), ns='http://www.w3.org/2000/svg';
+        const saved=JSON.parse(localStorage.getItem('adviento2026')||'[]');
+        let active=0;
+        function dateParts() {
+            return Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+                timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'
+            }).formatToParts(new Date()).map(x=>[x.type,x.value]));
+        }
+        function available() {
+            let p=dateParts();
+            return +p.year>2026?24:+p.year<2026||+p.month<12?0:Math.min(24,+p.day)
+        }
+        function render() {
+            svg.querySelectorAll('g').forEach(g=>g.remove());
+            let n=0;
+            [2,3,4,5,5,5].forEach((count,row)=> {
+                for(let j=0;j<count;j++) {
+                    let i=n++,x=180+(j-(count-1)/2)*54,y=82+row*49;let g=document.createElementNS(ns,'g');g.setAttribute('class',i<available()?'ball':'locked');g.innerHTML=`<circle cx="${x}" cy="${y}" r="21" fill="${saved.includes(i)?'#b68a36':i<available()?'#b73542':'#183d32'}" stroke="#d7c18a"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="white" font-size="15">${i+1}${i>=available()?' ·':''}</text>`;g.setAttribute('role','button');g.setAttribute('tabindex',i<available()?'0':'-1');g.setAttribute('aria-label',`Día ${i+1}${i>=available()?' bloqueado':''}`);g.onclick=()=> {
+                        if(i>=available()) {
+                            g.classList.remove("shake");void g.getBoundingClientRect();g.classList.add("shake");notify(`El reto ${i+1} se abre el ${i+1} de diciembre`);return
+                        }
+                        openDay(i)
+                    };g.onkeydown=e=> {
+                        if(e.key==='Enter'||e.key===' ')openDay(i)
+                    };svg.append(g)
+                }
+            });
+            document.getElementById("progressFill").style.width=(saved.length/24*100)+"%";
+            document.querySelector(".progress").setAttribute("aria-valuenow",saved.length);
+            statusEl.textContent=`${available()} retos disponibles · ${saved.length} completados`;
+        }
+        const statusEl=document.getElementById('status');
+        let opening=false;
+        function openDay(i) {
+            if(i>=available()||opening)return;
+            opening=true;
+            const scene=document.getElementById("giftScene");
+            scene.hidden=false;
+            setTimeout(()=> {
+                scene.hidden=true;opening=false;showDay(i)
+            },matchMedia("(prefers-reduced-motion: reduce)").matches?0:1250)
+        }
+        function showDay(i) {
+            active=i;
+            let r=retos[i];
+            heading.textContent=`Día ${i+1}. ${r[0]}`;
+            story.textContent=r[1];
+            rules.textContent=r[2];
+            examples.textContent=r[3];
+            document.getElementById("example2").textContent=r[4];
+            document.getElementById("hintText").textContent=r[5];
+            document.getElementById("hintText").hidden=true;
+            document.getElementById("hintButton").textContent="💡 Mostrar pista";
+            document.getElementById("hintButton").setAttribute("aria-expanded","false");
+            done.textContent=saved.includes(i)?'Desmarcar completado':'Marcar como completado';
+            modal.showModal()
+        }
+        document.getElementById("hintButton").onclick=()=> {
+            const h=document.getElementById("hintText"),b=document.getElementById("hintButton");
+            h.hidden=!h.hidden;
+            b.textContent=h.hidden?"💡 Mostrar pista":"Ocultar pista";
+            b.setAttribute("aria-expanded",String(!h.hidden));
+        };
+        done.onclick=()=> {
+            let p=saved.indexOf(active);
+            if(p<0) {
+                saved.push(active);
+                celebrate();
+                notify(saved.length===24?"¡Has completado todos los retos!":"¡Reto completado! 🎉");
+            }
+            else saved.splice(p,1);
+            localStorage.setItem('adviento2026',JSON.stringify(saved));
+            modal.close();
+            render()
+        };
+        function tick() {
+            let a=available();
+            if(a===24) {
+                countdown.textContent='Todos los retos disponibles';
+                return
+            }
+            let target=Date.UTC(2026,11,a+1)-3600000;
+            let s=Math.max(0,Math.floor((target-Date.now())/1000));
+            countdown.textContent=`Próximo reto en ${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s`;
+            if(a!==last) {
+                last=a;
+                render()
+            }
+        }
+        let last=available();
+        render();
+        tick();
+        setInterval(tick,1000);
+        let toastTimer;
+        function notify(msg) {
+            const t=document.getElementById('toast');
+            t.textContent=msg;
+            t.hidden=false;
+            clearTimeout(toastTimer);
+            toastTimer=setTimeout(()=>t.hidden=true,3200)
+        }
+        for(let i=0;i<48;i++) {
+            let f=document.createElement('span');
+            f.className='flake';
+            f.textContent=i%3?'❄':'•';
+            f.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*15}px;opacity:${.25+Math.random()*.6};animation-duration:${7+Math.random()*12}s;animation-delay:${-Math.random()*18}s`;
+            document.getElementById('snow').append(f)
+        }
+        const colors=['#ffd36b','#f77c88','#8ee8d0','#a8c9ff'];
+        for(let row=0;row<6;row++) {
+            let y=65+row*48;
+            let width=24+row*23;
+            for(let j=0;j<5;j++) {
+                let c=document.createElementNS(ns,'circle');
+                c.setAttribute('cx',180-width+j*width/2);
+                c.setAttribute('cy',y+Math.sin(j*Math.PI/4)*9);
+                c.setAttribute('r','3');
+                c.setAttribute('fill',colors[(row+j)%4]);
+                c.setAttribute('class','light');
+                c.style.animationDelay=`${(row+j)*.23}s`;
+                svg.insertBefore(c,svg.querySelector('g'))
+            }
+        }
+        function celebrate() {
+            let layer=document.getElementById('confetti');
+            for(let i=0;i<85;i++) {
+                let c=document.createElement('i');
+                c.className='conf';
+                c.style.cssText=`left:${Math.random()*100}%;background:${colors[i%4]};animation-delay:${Math.random()*.6}s;animation-duration:${1.4+Math.random()}s`;
+                layer.append(c);
+                setTimeout(()=>c.remove(),3200)
+            }
+        }
+    </script>
+</body>
+</html>
