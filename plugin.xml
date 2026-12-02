@@ -1,0 +1,12 @@
+<idea-plugin>
+    <id>es.dam.advent.calendar</id>
+    <name>Advent of Code DAM</name>
+    <vendor>Advent of Code DAM</vendor>
+    <description><![CDATA[Calendario de Adviento de programación Java para DAM. Consulta retos diarios, ejemplos y pistas desde IntelliJ IDEA.]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Advent DAM" anchor="right" icon="/META-INF/pluginIcon.svg" factoryClass="es.dam.advent.CalendarWindow"/>
+        <applicationService serviceImplementation="es.dam.advent.CalendarSettings"/>
+        <applicationConfigurable id="es.dam.advent.settings" displayName="Advent of Code DAM" instance="es.dam.advent.SettingsPanel"/>
+    </extensions>
+</idea-plugin>
